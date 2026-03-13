@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO vs AEO vs GEO 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --seo: #3B82F6;
+    --seo-light: #DBEAFE;
+    --seo-mid: #BFDBFE;
+    --aeo: #8B5CF6;
+    --aeo-light: #EDE9FE;
+    --aeo-mid: #DDD6FE;
+    --geo: #10B981;
+    --geo-light: #D1FAE5;
+    --geo-mid: #A7F3D0;
+    --dark: #0F172A;
+    --gray: #475569;
+    --light-gray: #F8FAFC;
+    --border: #E2E8F0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 24px;
+  }
+
+  .poster {
+    width: 1000px;
+    background: #fff;
+    border: 3px solid var(--dark);
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--dark);
+    padding: 32px 40px 28px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .header-left h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    letter-spacing: 2px;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .header-left .subtitle {
+    font-size: 13px;
+    font-weight: 500;
+    color: #94A3B8;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .year-badge {
+    background: #fff;
+    color: var(--dark);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    padding: 8px 20px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  /* COLUMN HEADERS */
+  .col-headers {
+    display: grid;
+    grid-template-columns: 180px 1fr 1fr 1fr;
+    border-bottom: 3px solid var(--dark);
+  }
+
+  .col-label-empty {
+    border-right: 2px solid var(--dark);
+    background: var(--light-gray);
+  }
+
+  .col-header {
+    padding: 20px 24px;
+    text-align: center;
+    border-right: 2px solid var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .col-header:last-child { border-right: none; }
+
+  .col-header.seo { background: var(--seo); }
+  .col-header.aeo { background: var(--aeo); }
+  .col-header.geo { background: var(--geo); }
+
+  .col-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .col-header .full-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* ROWS */
+  .row {
+    display: grid;
+    grid-template-columns: 180px 1fr 1fr 1fr;
+    border-bottom: 2px solid var(--border);
+  }
+  .row:last-child { border-bottom: none; }
+
+  .row-label {
+    background: var(--light-gray);
+    border-right: 2px solid var(--dark);
+    padding: 20px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .row-label span {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .cell {
+    padding: 18px 20px;
+    border-right: 2px solid var(--border);
+    font-size: 13.5px;
+    color: #1E293B;
+    line-height: 1.55;
+  }
+  .cell:last-child { border-right: none; }
+
+  .cell.seo-cell { background: #fff; }
+  .cell.aeo-cell { background: #FDFAFF; }
+  .cell.geo-cell { background: #F8FFFC; }
+
+  .cell b { color: var(--dark); font-weight: 700; }
+
+  /* Platform icons row */
+  .platform-row .cell { padding: 14px 20px; }
+
+  .platform-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  .pill.seo { background: var(--seo-mid); color: #1D4ED8; }
+  .pill.aeo { background: var(--aeo-mid); color: #6D28D9; }
+  .pill.geo { background: var(--geo-mid); color: #047857; }
+
+  /* Questions row */
+  .q-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .q-list li {
+    font-size: 13px;
+    color: #334155;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.4;
+  }
+  .q-list li::before {
+    content: "◻";
+    position: absolute;
+    left: 0;
+    font-size: 10px;
+    top: 2px;
+    color: #94A3B8;
+  }
+
+  /* Signals row */
+  .signals-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .signal-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.2px;
+  }
+  .signal-tag.seo { background: var(--seo-light); color: #1E40AF; border: 1px solid var(--seo-mid); }
+  .signal-tag.aeo { background: var(--aeo-light); color: #5B21B6; border: 1px solid var(--aeo-mid); }
+  .signal-tag.geo { background: var(--geo-light); color: #065F46; border: 1px solid var(--geo-mid); }
+
+  /* Divider row label */
+  .section-divider {
+    grid-column: 1 / -1;
+    background: var(--dark);
+    padding: 7px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-divider span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #64748B;
+  }
+
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #334155;
+  }
+
+  /* Connection diagram */
+  .connect-diagram {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 4px 0;
+  }
+
+  .connect-box {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .arrow {
+    font-size: 14px;
+    color: #94A3B8;
+    font-weight: 300;
+  }
+
+  /* Time horizon bar */
+  .time-bar-wrap { display: flex; flex-direction: column; gap: 4px; }
+  .time-label { font-size: 13px; color: #334155; }
+  .time-bar-bg {
+    height: 6px;
+    border-radius: 3px;
+    background: #E2E8F0;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .time-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+  }
+  .fill-seo { background: var(--seo); width: 85%; }
+  .fill-aeo { background: var(--aeo); width: 55%; }
+  .fill-geo { background: var(--geo); width: 30%; }
+
+  /* Similarities */
+  .sim-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    border-bottom: none;
+  }
+
+  .sim-content {
+    padding: 20px 24px;
+    border-right: none;
+  }
+
+  .sim-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .sim-list li {
+    font-size: 13.5px;
+    color: #334155;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .sim-list li::before {
+    content: "◻";
+    position: absolute;
+    left: 0;
+    font-size: 10px;
+    top: 3px;
+    color: #94A3B8;
+  }
+
+  /* Footer */
+  .footer {
+    background: var(--dark);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-left {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748B;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .footer-right {
+    font-size: 12px;
+    color: #475569;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Status dots */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .status.mature { background: #DBEAFE; color: #1D4ED8; }
+  .status.growing { background: #EDE9FE; color: #6D28D9; }
+  .status.emerging { background: #D1FAE5; color: #047857; }
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-seo { background: var(--seo); }
+  .dot-aeo { background: var(--aeo); }
+  .dot-geo { background: var(--geo); }
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>SEO vs AEO vs GEO</h1>
+      <div class="subtitle">Search · Answer · Generative Engine Optimization</div>
+    </div>
+    <div class="year-badge">2026 UPDATE</div>
+  </div>
+
+  <!-- COLUMN HEADERS -->
+  <div class="col-headers">
+    <div class="col-label-empty"></div>
+    <div class="col-header seo">
+      <h2>SEO</h2>
+      <div class="full-name">Search Engine Optimization</div>
+    </div>
+    <div class="col-header aeo">
+      <h2>AEO</h2>
+      <div class="full-name">Answer Engine Optimization</div>
+    </div>
+    <div class="col-header geo">
+      <h2>GEO</h2>
+      <div class="full-name">Generative Engine Optimization</div>
+    </div>
+  </div>
+
+  <!-- ROW: ROLE -->
+  <div class="row">
+    <div class="row-label"><span>Role</span></div>
+    <div class="cell seo-cell">
+      The <b>high-level strategy</b> to rank content in traditional search engine results pages (SERPs).
+    </div>
+    <div class="cell aeo-cell">
+      Optimizing content to <b>directly answer</b> questions in voice search, featured snippets & zero-click results.
+    </div>
+    <div class="cell geo-cell">
+      Optimizing content to be <b>cited and surfaced</b> by AI-powered engines like ChatGPT, Claude & Gemini.
+    </div>
+  </div>
+
+  <!-- ROW: STATUS -->
+  <div class="row">
+    <div class="row-label"><span>Maturity in 2026</span></div>
+    <div class="cell seo-cell">
+      <div class="status mature"><span class="status-dot dot-seo"></span> Mature</div><br>
+      Established discipline with decades of best practices and proven ROI.
+    </div>
+    <div class="cell aeo-cell">
+      <div class="status growing"><span class="status-dot dot-aeo"></span> Growing</div><br>
+      Rapidly expanding with voice search and AI-powered snippets becoming dominant.
+    </div>
+    <div class="cell geo-cell">
+      <div class="status emerging"><span class="status-dot dot-geo"></span> Emerging</div><br>
+      Brand-new frontier; early movers gain significant competitive advantage in 2026.
+    </div>
+  </div>
+
+  <!-- ROW: TIME HORIZON -->
+  <div class="row">
+    <div class="row-label"><span>Time Horizon</span></div>
+    <div class="cell seo-cell">
+      <div class="time-bar-wrap">
+        <div class="time-label">6–18 months to see full impact</div>
+        <div class="time-bar-bg"><div class="time-bar-fill fill-seo"></div></div>
+      </div>
+    </div>
+    <div class="cell aeo-cell">
+      <div class="time-bar-wrap">
+        <div class="time-label">4–12 weeks for snippet wins</div>
+        <div class="time-bar-bg"><div class="time-bar-fill fill-aeo"></div></div>
+      </div>
+    </div>
+    <div class="cell geo-cell">
+      <div class="time-bar-wrap">
+        <div class="time-label">2–8 weeks; AI models update quickly</div>
+        <div class="time-bar-bg"><div class="time-bar-fill fill-geo"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW: ENGINE / PLATFORMS -->
+  <div class="row platform-row">
+    <div class="row-label"><span>Target Platforms</span></div>
+    <div class="cell seo-cell">
+      <div class="platform-pills">
+        <span class="pill seo">Google</span>
+        <span class="pill seo">Bing</span>
+        <span class="pill seo">DuckDuckGo</span>
+        <span class="pill seo">Yandex</span>
+        <span class="pill seo">Baidu</span>
+      </div>
+    </div>
+    <div class="cell aeo-cell">
+      <div class="platform-pills">
+        <span class="pill aeo">Google SGE</span>
+        <span class="pill aeo">Siri</span>
+        <span class="pill aeo">Alexa</span>
+        <span class="pill aeo">Cortana</span>
+        <span class="pill aeo">Featured Snippets</span>
+      </div>
+    </div>
+    <div class="cell geo-cell">
+      <div class="platform-pills">
+        <span class="pill geo">ChatGPT</span>
+        <span class="pill geo">Claude</span>
+        <span class="pill geo">Gemini</span>
+        <span class="pill geo">Perplexity</span>
+        <span class="pill geo">Copilot</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW: HOW THEY CONNECT -->
+  <div class="row">
+    <div class="row-label"><span>How They Connect</span></div>
+    <div class="cell seo-cell">
+      <div class="connect-diagram">
+        <div class="connect-box" style="background:var(--seo-light);color:#1E40AF;">Crawl &amp; Index</div>
+        <span class="arrow">→</span>
+        <div class="connect-box" style="background:var(--seo-light);color:#1E40AF;">Rank</div>
+        <span class="arrow">→</span>
+        <div class="connect-box" style="background:var(--seo-light);color:#1E40AF;">Traffic</div>
+      </div>
+    </div>
+    <div class="cell aeo-cell">
+      <div class="connect-diagram">
+        <div class="connect-box" style="background:var(--aeo-light);color:#5B21B6;">Structured Data</div>
+        <span class="arrow">→</span>
+        <div class="connect-box" style="background:var(--aeo-light);color:#5B21B6;">Answer Box</div>
+        <span class="arrow">→</span>
+        <div class="connect-box" style="background:var(--aeo-light);color:#5B21B6;">Voice</div>
+      </div>
+    </div>
+    <div class="cell geo-cell">
+      <div class="connect-diagram">
+        <div class="connect-box" style="background:var(--geo-light);color:#065F46;">Authority</div>
+        <span class="arrow">→</span>
+        <div class="connect-box" style="background:var(--geo-light);color:#065F46;">AI Citation</div>
+        <span class="arrow">→</span>
+        <div class="connect-box" style="background:var(--geo-light);color:#065F46;">Visibility</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW: TYPICAL QUESTIONS -->
+  <div class="row">
+    <div class="row-label"><span>Typical Questions</span></div>
+    <div class="cell seo-cell">
+      <ul class="q-list">
+        <li>What keywords should we target?</li>
+        <li>How do we build quality backlinks?</li>
+        <li>Is our technical SEO healthy?</li>
+        <li>How do we improve Core Web Vitals?</li>
+      </ul>
+    </div>
+    <div class="cell aeo-cell">
+      <ul class="q-list">
+        <li>What questions is our audience asking?</li>
+        <li>Are we winning featured snippets?</li>
+        <li>Is our schema markup complete?</li>
+        <li>How do we appear in voice results?</li>
+      </ul>
+    </div>
+    <div class="cell geo-cell">
+      <ul class="q-list">
+        <li>Does AI cite us as a trusted source?</li>
+        <li>Is our content training-data friendly?</li>
+        <li>Are we building topical authority?</li>
+        <li>How do we appear in AI responses?</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ROW: CORE SIGNALS -->
+  <div class="row">
+    <div class="row-label"><span>Core Ranking Signals</span></div>
+    <div class="cell seo-cell">
+      <div class="signals-grid">
+        <span class="signal-tag seo">Backlinks</span>
+        <span class="signal-tag seo">Keywords</span>
+        <span class="signal-tag seo">Core Web Vitals</span>
+        <span class="signal-tag seo">E-E-A-T</span>
+        <span class="signal-tag seo">Site Structure</span>
+        <span class="signal-tag seo">Mobile-First</span>
+      </div>
+    </div>
+    <div class="cell aeo-cell">
+      <div class="signals-grid">
+        <span class="signal-tag aeo">Schema Markup</span>
+        <span class="signal-tag aeo">FAQs</span>
+        <span class="signal-tag aeo">Concise Answers</span>
+        <span class="signal-tag aeo">Structured Data</span>
+        <span class="signal-tag aeo">Zero-Click</span>
+      </div>
+    </div>
+    <div class="cell geo-cell">
+      <div class="signals-grid">
+        <span class="signal-tag geo">Topical Authority</span>
+        <span class="signal-tag geo">Citations</span>
+        <span class="signal-tag geo">Original Research</span>
+        <span class="signal-tag geo">Brand Mentions</span>
+        <span class="signal-tag geo">Freshness</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW: CONTENT STRATEGY -->
+  <div class="row">
+    <div class="row-label"><span>Content Strategy</span></div>
+    <div class="cell seo-cell">
+      Keyword-rich, long-form articles. Pillar pages with topic clusters. Internal linking. <b>Optimized for crawlers</b> and human readers equally.
+    </div>
+    <div class="cell aeo-cell">
+      Conversational, question-and-answer format. <b>Short, direct paragraphs</b>. Structured with How-To and FAQ schema. Optimized for "position zero."
+    </div>
+    <div class="cell geo-cell">
+      <b>Authoritative, citable content</b> with original data, statistics, and expert quotes. Comprehensive coverage of topics AI models reference. Clear, factual writing.
+    </div>
+  </div>
+
+  <!-- ROW: DECISION -->
+  <div class="row">
+    <div class="row-label"><span>2026 Decision</span></div>
+    <div class="cell seo-cell">
+      SEO remains the <b>foundation</b>. AI overviews in Google have reduced clicks — adapt by focusing on brand-building and top-of-funnel authority.
+    </div>
+    <div class="cell aeo-cell">
+      AEO <b>bridges SEO and GEO</b>. Structured, direct answers win both snippets and voice — essential as AI assistants use this data.
+    </div>
+    <div class="cell geo-cell">
+      GEO is the <b>next competitive edge</b>. AI search is growing 40%+ YoY. Brands that invest now will dominate AI-generated responses in 2026–2028.
+    </div>
+  </div>
+
+  <!-- ROW: SIMILARITIES (FULL WIDTH) -->
+  <div class="row sim-row" style="border-top:3px solid var(--dark);">
+    <div class="row-label" style="background:var(--light-gray);border-right:2px solid var(--dark);">
+      <span>What All 3 Share</span>
+    </div>
+    <div class="sim-content" style="padding:20px 24px; grid-column: 2 / -1; border-right: none;">
+      <ul class="sim-list">
+        <li>Aim to <b>increase visibility and credibility</b> of your brand in the channels your audience uses.</li>
+        <li>Require <b>high-quality, authoritative content</b> — E-E-A-T is the common currency across SEO, AEO &amp; GEO.</li>
+        <li>Depend on <b>strong brand trust</b>, consistent publishing, and demonstrable expertise in your niche.</li>
+        <li>Benefit from <b>original research, data, and unique insights</b> that others will reference and cite.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="footer-left">Search · Answer · Generative — 2026 Edition</span>
+    <span class="footer-right">SEO → AEO → GEO: The Full Visibility Stack</span>
+  </div>
+
+</div>
+
+</body>
+</html>
